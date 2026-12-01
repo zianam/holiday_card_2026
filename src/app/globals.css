@@ -296,7 +296,8 @@ footer,
     background-size: cover;
     background-repeat: no-repeat;
     pointer-events: none;
-    will-change: transform;
+
+    /* Remove will-change for now */
 }
 
 /* Layer 1: Twinkling Starfield */
