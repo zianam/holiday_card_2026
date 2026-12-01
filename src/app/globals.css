@@ -340,22 +340,6 @@ footer,
     z-index: 6;
 }
 
-/* Periodic Shooting Star Across the Sky */
-.parallax::after {
-    content: "";
-    position: absolute;
-    z-index: 4;
-    top: 16%;
-    left: -12%;
-    width: 150px;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(255, 244, 230, 0), rgba(255, 198, 224, 0.95), #fff4e6);
-    border-radius: 999px;
-    box-shadow: 0 0 12px rgba(255, 175, 210, 0.9);
-    opacity: 0;
-    pointer-events: none;
-    animation: shootingStar 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
 
 /* LANDING TEXT */
 
