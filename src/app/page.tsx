@@ -19,25 +19,30 @@ export default function Home() {
     const [error, setError] = useState("");
 
     async function getComments() {
-        setLoading(true);
-        const { data, error } = await supabase
+        return supabase
             .from("video_comments")
             .select("*")
             .order("created_at", { ascending: false });
-
-        if (error) {
-            setError(`Couldn't load the guestbook: ${error.message}`);
-            console.error("getComments error:", error);
-        } else {
-            setError("");
-            setComments(data ?? []);
-        }
-
-        setLoading(false);
     }
 
     useEffect(() => {
-        getComments();
+        let isMounted = true;
+
+        void getComments().then(({ data, error }) => {
+            if (!isMounted) {
+                return;
+            }
+
+            if (error) {
+                setError(`Couldn't load the guestbook: ${error.message}`);
+                console.error("getComments error:", error);
+            } else {
+                setError("");
+                setComments(data ?? []);
+            }
+
+            setLoading(false);
+        });
 
         const channel = supabase
             .channel("public:video_comments")
@@ -62,6 +67,7 @@ export default function Home() {
             .subscribe();
 
         return () => {
+            isMounted = false;
             supabase.removeChannel(channel);
         };
     }, []);
@@ -185,7 +191,7 @@ export default function Home() {
                 <section className="video-section" id="video">
                     <p className="eyebrow">01 — A recap to see my process </p>
 
-                    <h2>it's like 2 minutes i swear im funny</h2>
+                    <h2>it&apos;s like 2 minutes i swear im funny</h2>
 
                     <div className="video-container">
                         <iframe
@@ -206,7 +212,7 @@ export default function Home() {
 
                     <p className="guestbook-intro">
                         A thought, a memory, or absolutely anything. (tell me u liked my video)
-                        I&apos;d love to hear from you!! YOU CAN"T DELETE SO PLEASE BE MINDFUL!!!
+                        I&apos;d love to hear from you!! YOU CAN&apos;T DELETE SO PLEASE BE MINDFUL!!!
                     </p>
 
                     <form className="guestbook-form" onSubmit={handleSubmit}>
