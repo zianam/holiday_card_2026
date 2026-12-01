@@ -172,7 +172,7 @@ export default function Home() {
             <main className="page">
                 {/* INTRODUCTION */}
                 <section className="summary-section" id="summary">
-                    <p className="eyebrow">A NOTE BEFORE YOU WATCH ✳</p>
+                    <p className="eyebrow">A NOTE BEFORE YOU WATCH  ✳</p>
 
                     <h2>hello, hello!</h2>
 
@@ -181,6 +181,7 @@ export default function Home() {
                         The video below is the process. Expect the cookies
                         and a card in the next day or so!
                     </p>
+                    <h2>lmk when you are free tmro so i can drop it off!</h2>
 
                     <p className="dedication">
                         Made with a lot of love and even more procrastination lol... ⋆｡°✩
