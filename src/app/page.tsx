@@ -139,7 +139,6 @@ export default function Home() {
             <section className="parallax">
                 <div className="layer" data-speed="0.05" />
                 <div className="layer" data-speed="0.12" />
-                <div className="layer" data-speed="0.20" />
                 <div className="layer" data-speed="0.30" />
                 <div className="layer" data-speed="0.40" />
                 <div className="layer" data-speed="0.50" />
